@@ -1,4 +1,4 @@
-/* The four-bar loop behind HitHub's demo and the play-along piano. Each part is its own recording, kept in time here.
+/* The four-bar loop behind HitHub's demo. Each part is its own recording, kept in time here.
    Time is counted in steps (sixteenth notes), 16 to a bar. */
 const Song = (() => {
   const STEP = 60 / SCORE.bpm / 4, LOOP = SCORE.loop, LONG = (LOOP[1] - LOOP[0]) * STEP; let now = null;
@@ -23,14 +23,7 @@ const Song = (() => {
     try { await Promise.all(run.parts().map(n => load(SCORE.loops[n]))); } catch { clearTimeout(slow); if (run === now) { stop(); run.fail && run.fail(); } return; }
     clearTimeout(slow); if (run !== now) return; run.onWait(false); await Sound.ctx.resume(); run.zero = Sound.ctx.currentTime + .08; open(); run.parts().forEach(n => start(run, n)); (run.also || []).forEach(n => start(run, n).catch(() => { })); tick(run);
   };
-  /* the keyboard: six notes of a real grand piano, moved up or down a step to fill the gaps */
-  const key = async note => {
-    const c = Sound.wake(), K = SCORE.keys, got = await load(K.file).catch(() => null); if (!got) return;
-    let i = 0; K.notes.forEach((n, k) => { if (Math.abs(n - note) < Math.abs(K.notes[i] - note)) i = k; });
-    const s = c.createBufferSource(), g = c.createGain(), t = c.currentTime; s.buffer = got.buffer; s.playbackRate.value = 2 ** ((note - K.notes[i]) / 12);
-    g.gain.setValueAtTime(.75, t); g.gain.setTargetAtTime(0, t + 1.6, .35); s.connect(g).connect(Sound.out); s.start(t, got.zero + i * K.every, K.every - .1);
-  };
-  return { play, stop, key, LOOP, STEP, get playing() { return !!now; } };
+  return { play, stop, LOOP, STEP, get playing() { return !!now; } };
 })();
 
 /* a clip drawn from the notes a part really plays */

@@ -12,7 +12,7 @@ const RECORDS = [
   { id: 'deca', name: 'DECA', what: 'Business case competitions', when: '2020 to 2024, all through high school', plays: 'Piano, bass, drums and finger snaps', line: 'Two-time national champion in a two-person case event.' },
   { id: 'good-cheer', name: 'Operation Good Cheer', what: 'Chapter president', when: '2021 to 2024', plays: 'Vibraphone, piano, strings and tambourine', line: 'Holiday gifts for children in the local area.' },
   { id: 'cupboard', name: 'Maize and Blue Cupboard', what: 'Food pantry volunteer', when: '2020 to 2021, and August 2026 to now', plays: 'Guitar, vibraphone, bass and shaker', line: 'From the delivery truck to the pantry shelves.' },
-  { id: 'grant-flynn', name: 'Grant Flynn', what: 'About me', when: 'Still recording', plays: 'The whole band', line: 'Who I am, what I use, and a piano you can play.' }
+  { id: 'grant-flynn', name: 'Grant Flynn', what: 'About me', when: 'Still recording', plays: 'The whole band', line: 'Who I am and what I use.' }
 ];
 
 const PAGES = {};
