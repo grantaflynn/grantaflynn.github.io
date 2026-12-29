@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grant Flynn</title>
+<meta name="claude:search" content="Personal website and portfolio of Grant Flynn, laid out as a record library. A 3D shelf holds twelve thin vinyl sleeves, one for each job, project and club, with photographic covers. Pick one and the record slides out and opens its page, where you can read the story and play its own song. White page, plain black type. Also: interactive résumé, CV, 3D vinyl shelf, record store, portfolio site.">
+<meta name="description" content="Grant Flynn studies data science at the University of Michigan and builds software. Every job and project is a record you can pull off the shelf and look inside.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffcb05'/%3E%3Cpath d='M12 9.5v13l11-6.5z' fill='%23101010'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="me" href="#records"><img src="img/grant-small.jpg" alt="" width="36" height="36">Grant Flynn</a>
+  <nav aria-label="Main"><a href="#grant-flynn">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="home">
+  <section class="wrap hero" id="records">
+    <h1>I study data science at Michigan, build software and make music.</h1>
+    <p>Everything I've worked on is a record on this shelf. Pick one to pull it out.</p>
+  </section>
+  <div id="space"></div>
+  <canvas id="view" aria-hidden="true"></canvas>
+  <ul id="slots" aria-label="The records"></ul>
+  <p id="cap" aria-hidden="true"></p>
+</main>
+
+<main id="page" hidden></main>
+
+<footer class="wrap" id="contact">
+  <h2>Say hello</h2>
+  <div class="mail"><a href="mailto:grantaflynn@gmail.com">grantaflynn@gmail.com</a><button class="btn quiet" id="copy">Copy address</button></div>
+  <details class="credits"><summary>Credits</summary><p>The covers are computer renders made for this site, apart from my portrait.</p><p>"Feeling", on the HitHub record, is my own track. Every other song was written for this site and built from recordings of real instruments, edited and mixed to fit. The crackle is added. Only the organ is modelled in software. Grand piano recorded by <a href="https://github.com/sfzinstruments/salamandergrandpiano" target="_blank" rel="noopener">Alexander Holm</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>). Electric piano by <a href="https://github.com/sfzinstruments/jlearman.jrhodes3d" target="_blank" rel="noopener">jlearman</a>, drums by <a href="https://github.com/sfzinstruments/wilkinsonaudio.nakeddrums" target="_blank" rel="noopener">Wilkinson Audio</a> and saxophones by <a href="https://github.com/sfzinstruments/mtg.solosax" target="_blank" rel="noopener">MTG at Universitat Pompeu Fabra</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Bass and guitar by Karoryfer. Brass, strings, vibraphone and percussion by Versilian Studios.</p></details>
+  <div class="ends"><span>Ann Arbor, Michigan</span><a href="https://www.linkedin.com/in/grantaflynn" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/grantaflynn" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+
+<div class="dock" id="dock" hidden><a id="d-open"><span id="d-disc"></span><span><b id="d-name"></b><small>Now playing</small></span></a><button id="d-stop" class="on" aria-label="Stop the record"></button></div>
+
+<script src="js/score.js"></script>
+<script src="js/player.js"></script>
+<script src="js/music.js"></script>
+<script src="js/records.js"></script>
+<script src="pages/deca.js"></script>
+<script src="pages/good-cheer.js"></script>
+<script src="pages/volk.js"></script>
+<script src="pages/michigan.js"></script>
+<script src="pages/build-and-launch.js"></script>
+<script src="pages/hithub.js"></script>
+<script src="pages/cupboard.js"></script>
+<script src="pages/data-science-team.js"></script>
+<script src="pages/maize-digital.js"></script>
+<script src="pages/aurorian.js"></script>
+<script src="pages/premier-league.js"></script>
+<script src="pages/grant-flynn.js"></script>
+<script src="js/library.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
