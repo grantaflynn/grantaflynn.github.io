@@ -7,15 +7,15 @@
   const turn = () => Deck.S.pos * 200 % 360; // 33⅓ turns a minute is 200 degrees a second
 
   /* ---------- the shelf: where everything stands, in pixels from the top left of the page ---------- */
-  slots.innerHTML = RECORDS.map(r => `<li><a class="slot" href="#${r.id}" data-id="${r.id}" aria-label="${r.name}: ${r.what}"><img src="${COVER(r.id)}" alt=""></a></li>`).join('');
+  slots.innerHTML = RECORDS.map(r => `<li><a class="slot" href="#${r.id}" data-id="${r.id}" aria-label="${r.name}. ${r.line}"><img src="${COVER(r.id)}" alt=""></a></li>`).join('');
   const slot = Object.fromEntries($$('.slot').map(e => [e.dataset.id, e]));
   let plan = null, lib = null, shown = null, flying = null, homeY = 0, lastW = 0, built = '';
   const measure = () => {
-    const W = root.clientWidth, vh = innerHeight, top = $('.hero').getBoundingClientRect().bottom + scrollY, each = W < 620 ? 4 : W < 1000 ? 6 : 12, side = Math.max(20, Math.min(W * .05, 56), (W - 1560) / 2), inner = W - 2 * side, count = ORDER.length / each;
-    const S = Math.round(each === 12 ? Math.max(230, Math.min(inner * .32, vh - top - 150, 540)) : inner * (each === 6 ? .39 : .52)), board = Math.max(7, Math.round(S * .026)), gap = (inner - S * .60 - S * .06) / (each - 1), pitch = S * (each === 12 ? 1 : 1.0) + board + (each === 4 ? 44 : 60), y0 = top + (each === 4 ? 26 : 44) + (each === 12 ? Math.max(0, vh - top - S - board - 190) * .4 : 0);
+    const W = root.clientWidth, vh = innerHeight, top = $('.hero').getBoundingClientRect().bottom + scrollY, wide = W >= 1000, each = wide ? ORDER.length : W < 620 ? 4 : 6, side = Math.max(20, Math.min(W * .05, 56), (W - 1560) / 2), inner = W - 2 * side, count = Math.ceil(ORDER.length / each);
+    const S = Math.round(wide ? Math.max(230, Math.min(inner * .32, vh - top - 150, 540)) : inner * (each === 6 ? .39 : .52)), board = Math.max(7, Math.round(S * .026)), gap = (inner - S * .60 - S * .06) / (each - 1), pitch = S + board + (each === 4 ? 44 : 60), y0 = top + (each === 4 ? 26 : 44) + (wide ? Math.max(0, vh - top - S - board - 190) * .4 : 0);
     const rows = Array.from({ length: count }, (_, i) => ({ y: Math.round(y0 + S + i * pitch), records: ORDER.slice(i * each, (i + 1) * each), x: Array.from({ length: each }, (_, j) => side + S * .035 + j * gap) }));
     const end = rows.at(-1).y + board;
-    return { W, S, gap, board, rows, left: side, right: W - side, lip: S * .05, dist: S * 4.6, eye: { x: W * .5 + inner * (each === 12 ? .30 : .34), up: S * 1.22 }, end, H: Math.round(Math.max(end + (each === 12 ? 130 : 60), vh)), top: [.955, .953, .945, 1], front: [.93, .926, .915, 1] };
+    return { W, S, gap, board, rows, left: side, right: W - side, lip: S * .05, dist: S * 4.6, eye: { x: W * .5 + inner * (wide ? .30 : .34), up: S * 1.22 }, end, H: Math.round(Math.max(end + (wide ? 130 : 60), vh)), top: [.955, .953, .945, 1], front: [.93, .926, .915, 1] };
   };
   const set = (e, b) => { for (const k in b) e.style[k] = b[k] + 'px'; };
   const lay = () => {

@@ -1,18 +1,17 @@
 /* Every record on the shelf, in the order they stand. A record is one experience.
    The song is audio/<id>.mp3, the sleeve is img/covers/<id>.webp and the label img/labels/<id>.webp. */
 const RECORDS = [
-  { id: 'hithub', name: 'HitHub', what: 'Version control for musicians', when: 'January 2026 to now', plays: '"Feeling", one of my own tracks', line: 'Every version of a song, kept and labelled.' },
-  { id: 'aurorian', name: 'Aurorian', what: 'A planner you keep alive', when: 'October 2026 to now', plays: 'Saxophone, vibraphone, electric piano and strings', line: 'Your week as a solar system.' },
-  { id: 'maize-digital', name: 'Maize Digital', what: 'Web studio, co-founder', when: 'September 2026 to now', plays: 'Guitar, strings, horns, bass and hand claps', line: 'Websites for small businesses, built with my roommate.' },
-  { id: 'data-science-team', name: 'Michigan Data Science Team', what: 'Medical supply search', when: 'September 2026 to now', plays: 'Strings, piano, bass and drums', line: 'Getting surplus medical supplies to clinics that need them.' },
-  { id: 'premier-league', name: 'Premier League model', what: 'Predicting soccer matches', when: 'December 2026', plays: 'A crowd clapping, horns, organ and drums', line: 'Three models, 26 seasons, and the bookmakers to beat.' },
-  { id: 'build-and-launch', name: 'Michigan Build and Launch', what: 'Software club', when: 'September 2024 to May 2025', plays: 'Organ, bass, drums and tambourine', line: 'Two products built with engineers and business students.' },
-  { id: 'michigan', name: 'University of Michigan', what: 'Data science student', when: 'August 2024 to now', plays: 'Drums, bass, horns and hand claps', line: 'Data science, with a minor in entrepreneurship.' },
-  { id: 'volk', name: 'Volk Corporation', what: 'Data and technology intern', when: 'Summers of 2024, 2025 and 2026', plays: 'Horns, guitar, organ, bass and drums', line: 'Three summers turning sales data into decisions.' },
-  { id: 'deca', name: 'DECA', what: 'Business case competitions', when: '2020 to 2024, all through high school', plays: 'Piano, bass, drums and finger snaps', line: 'Two-time national champion in a two-person case event.' },
-  { id: 'good-cheer', name: 'Operation Good Cheer', what: 'Chapter president', when: '2021 to 2024', plays: 'Vibraphone, piano, strings and tambourine', line: 'Holiday gifts for children in the local area.' },
-  { id: 'cupboard', name: 'Maize and Blue Cupboard', what: 'Food pantry volunteer', when: '2020 to 2021, and August 2026 to now', plays: 'Guitar, vibraphone, bass and shaker', line: 'From the delivery truck to the pantry shelves.' },
-  { id: 'grant-flynn', name: 'Grant Flynn', what: 'About me', when: 'Still recording', plays: 'The whole band', line: 'Who I am and what I use.' }
+  { id: 'hithub', name: 'HitHub', when: 'January 2026 to now', plays: '"Feeling", one of my own tracks', line: 'Founder: The missing tool for music producers. Version control, collaboration, and a modern workflow for artists and studios.' },
+  { id: 'aurorian', name: 'Aurorian', when: 'October 2026 to now', plays: 'Saxophone, vibraphone, electric piano and strings', line: 'Founder: Your life in orbit. Building healthy habits and a disciplined life in a motivating manner.' },
+  { id: 'maize-digital', name: 'Maize Digital', when: 'September 2026 to now', plays: 'Guitar, strings, horns, bass and hand claps', line: 'Co-Founder: Look as good online as you do in person. Freelance digital consulting agency co-founded with my roommate.' },
+  { id: 'data-science-team', name: 'Michigan Data Science Team', when: 'September 2026 to now', plays: 'Strings, piano, bass and drums', line: 'Building software to connect clinics and hospitals with excess medical supplies to reduce waste.' },
+  { id: 'build-and-launch', name: 'Michigan Build and Launch', when: 'September 2024 to May 2025', plays: 'Organ, bass, drums and tambourine', line: 'Worked in two startup teams to build consumer facing technology at the University of Michigan.' },
+  { id: 'michigan', name: 'University of Michigan', when: 'August 2024 to now', plays: 'Drums, bass, horns and hand claps', line: 'Data science, with a minor in entrepreneurship. Go Blue!' },
+  { id: 'volk', name: 'Volk Corporation', when: 'Summers of 2024, 2025 and 2026', plays: 'Horns, guitar, organ, bass and drums', line: 'Three summers modernizing the internal infrastructure and turning raw business data into valuable decision making metrics.' },
+  { id: 'deca', name: 'DECA', when: '2020 to 2024, all through high school', plays: 'Piano, bass, drums and finger snaps', line: 'Two-time national champion in a team decision making event.' },
+  { id: 'good-cheer', name: 'Operation Good Cheer', when: '2021 to 2024', plays: 'Vibraphone, piano, strings and tambourine', line: 'President of Operation Good Cheer chapter connecting underprivileged children in Detroit with holiday gifts.' },
+  { id: 'cupboard', name: 'Maize and Blue Cupboard', when: '2020 to 2021, and August 2026 to now', plays: 'Guitar, vibraphone, bass and shaker', line: 'Volunteer at a University of Michigan food pantry for students.' },
+  { id: 'grant-flynn', name: 'Grant Flynn', when: 'Still recording', plays: 'The whole band', line: 'Who I am, what I do, and what my future might look like.' }
 ];
 
 const PAGES = {};

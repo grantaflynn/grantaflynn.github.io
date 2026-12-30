@@ -1,13 +1,13 @@
 PAGES.hithub = {
-  lede: 'Version control for people who make music, so nobody has to email another file called "final 2".',
+  lede: 'Version control for music producers. My fellow developers know Github and its workflow like the back of their hand, but making music is an equally creative and iterative process, so why shouldn’t a similar tool exist.',
   facts: [['Role', 'Founder and developer'], ['Built with', 'React, FastAPI, PostgreSQL'], ['Status', 'In active development']],
   body: `
   <section class="wide"><figure><img class="shot" src="img/hithub-project.jpg" width="1600" height="1000" alt="A HitHub project page with two branches and four audio files: strings, chords, bass and drums"><figcaption class="note">HitHub, holding a song. Each part is a file, and the melody is still on its own branch.</figcaption></figure></section>
-  <section class="sec"><h2>It started with my uncle</h2><div>
-    <p>I love making music with him. But every bit of progress meant saving the file and emailing it, and the old copies stayed behind on each machine. We had as many versions of a song as we'd had exchanges.</p>
-    <p>Programmers solved this years ago. Musicians mostly haven't been given the same tools, so I started building them.</p></div></section>
+  <section class="sec"><h2>It started with my uncle.</h2><div>
+    <p>I love making music with him. But every bit of progress meant saving the file and emailing it, and the old copies stayed behind on each machine. We had as many versions of a song as we’d had exchanges. As we became busy, these inconveniences turned into a roadblock, but I did not want to lost the fun we shared through production.</p>
+    <p>Programmers solved this years ago. Musicians mostly haven’t been given the same tools, so I started building them.</p></div></section>
   <section class="wide"><div class="panel">
-    <h3>One song, five versions</h3><p class="note">Pick a version to hear it. Switch while it plays and the beat carries on.</p>
+    <h3>One song, five versions.</h3><p class="note">Iterate, revert, experiment.</p>
     <div class="versions"><div class="commits" id="commits"></div><div class="stems player" id="stems"></div></div>
   </div></section>
   <section class="sec"><h2>What it does</h2><ul class="list">
@@ -17,7 +17,7 @@ PAGES.hithub = {
     <li><b>Plays in the browser</b><span>Listen to a file without opening the software that made it.</span></li></ul></section>
   <section class="wide pair"><figure><div class="tray"><img class="tall" src="img/hithub-history.jpg" width="1000" height="978" loading="lazy" alt="Version history for chords.wav, with a button to go back to the earlier version"></div><figcaption class="note">Two versions of the chords, one click apart.</figcaption></figure><figure><div class="tray"><img src="img/hithub-merge.jpg" width="1120" height="784" loading="lazy" alt="Merging the melody-idea branch into main, with melody.wav about to be added"></div><figcaption class="note">Bringing the melody back into the song.</figcaption></figure></section>
   <section class="sec"><h2>Doing every job myself</h2><div>
-    <p>I'm the only person in every phase: design, front end, back end, hosting and brand. That meant learning to answer open questions with structure. For hosting, I listed what the product needed, compared the options against a tight budget, and deployed it to a live server with health monitoring and a cloud database.</p></div></section>`,
+    <p>I’m the only person in every phase: design, front end, back end, hosting and brand. That meant learning to answer open questions with structure. I have learned to be consistent, to solve problems, to ask for help, and to try things rather than waiting for the “perfect” idea.</p></div></section>`,
   mount(root) {
     const $ = s => root.querySelector(s), [FROM, TO] = Song.LOOP;
     const V = [['Rough idea', 'Chords only', ['rhodes'], 0], ['Add drums', 'Now it moves', ['rhodes', 'drums'], 0], ['Bass from a collaborator', 'No email involved', ['rhodes', 'drums', 'bass'], 0], ['Try a melody, no drums', 'On its own branch', ['rhodes', 'bass', 'lead'], 1], ['Merge the melody', 'The drums stay too', ['rhodes', 'drums', 'bass', 'lead'], 0]];
