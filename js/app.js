@@ -12,8 +12,8 @@
   let plan = null, lib = null, shown = null, flying = null, homeY = 0, lastW = 0, built = '';
   const BOARD = { top: [1.03, 1.03, 1.03, 1], front: [1.02, 1.02, 1.02, 1], cast: [.13, .10, .07, .34], shadow: [.16, .09, .04, 1], dark: .9 }; // pale oak, and the shadows on and under it
   const measure = () => {
-    const W = root.clientWidth, vh = innerHeight, top = $('.hero').getBoundingClientRect().bottom + scrollY, wide = W >= 1000, each = wide ? ORDER.length : W < 620 ? 4 : 6, side = Math.max(20, Math.min(W * .05, 56), (W - 1560) / 2), inner = W - 2 * side, count = Math.ceil(ORDER.length / each);
-    const S = Math.round(wide ? Math.max(230, Math.min(inner * .32, vh - top - 150, 540)) : inner * (each === 6 ? .39 : .52)), board = Math.max(11, Math.round(S * .054)), gap = (inner - S * .60 - S * .06) / (each - 1), pitch = S + board + (each === 4 ? 44 : 60), y0 = top + (each === 4 ? 36 : 56) + (wide ? Math.max(0, vh - top - S - board - 190) * .4 : 0);
+    const W = root.clientWidth, vh = innerHeight, top = $('.hero').getBoundingClientRect().bottom + scrollY, wide = W >= 1000, phone = W < 620, side = Math.max(20, Math.min(W * .05, 56), (W - 1560) / 2), inner = W - 2 * side, count = wide ? 1 : Math.ceil(ORDER.length / (phone ? 5 : 7)), each = Math.ceil(ORDER.length / count); // as few shelves as fit
+    const S = Math.round(wide ? Math.max(230, Math.min(inner * .32, vh - top - 150, 540)) : inner * (phone ? .52 : .39)), board = Math.max(11, Math.round(S * .054)), gap = (inner - S * .60 - S * .06) / (each - 1), pitch = S + board + (phone ? 44 : 60), y0 = top + (phone ? 36 : 56) + (wide ? Math.max(0, vh - top - S - board - 190) * .4 : 0);
     const rows = Array.from({ length: count }, (_, i) => ({ y: Math.round(y0 + S + i * pitch), records: ORDER.slice(i * each, (i + 1) * each), x: Array.from({ length: each }, (_, j) => side + S * .035 + j * gap) }));
     const end = rows.at(-1).y + board;
     return { W, S, gap, board, rows, left: side, right: W - side, lip: S * .05, dist: S * 4.6, eye: { x: W * .5 + inner * (wide ? .30 : .34), up: S * 1.22 }, end, H: Math.round(Math.max(end + (wide ? 130 : 60), vh)), ...BOARD };
@@ -50,7 +50,7 @@
         <div class="intro"><h1 tabindex="-1">${r.name}</h1><p class="lede">${P.lede || r.line}</p>
           <div class="acts"><button class="btn" id="go">${PLAY}<span>Play the record</span></button><p class="note">${r.plays}</p></div><p class="note" id="sorry" hidden>The record didn't load. Check your connection and press play again.</p></div>
       </div>
-      <dl class="meta"><div><dt>When</dt><dd>${r.when}</dd></div>${(P.facts || []).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      ${P.meta || `<dl class="meta"><div><dt>When</dt><dd>${r.when}</dd></div>${(P.facts || []).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`}
       ${P.body || ''}
       <a class="next" href="#${next.id}"><img src="${COVER(next.id)}" alt="" width="1024" height="1024" loading="lazy"><span><small>Next record</small><b>${next.name}</b></span>${ARROW}</a>
     </div>`;

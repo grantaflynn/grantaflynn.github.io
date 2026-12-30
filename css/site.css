@@ -135,6 +135,14 @@ footer h2{color:var(--mid);font-size:20px;letter-spacing:-.015em}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px 40px;border-top:1px solid var(--ink);padding-top:22px}
 .nums b{display:block;font-size:clamp(48px,6.6vw,84px);letter-spacing:-.055em;line-height:1;font-weight:500}
 .nums span{display:block;color:var(--mid);max-width:24ch;margin-top:8px;font-size:16px;line-height:1.45}
+.truths{margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--line);padding-top:22px}.truths h2{font-size:clamp(20px,2vw,26px);letter-spacing:-.03em}
+.truths ol{list-style:none;padding:0;counter-reset:t;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 32px;margin:18px 0 20px}.truths li{counter-increment:t;display:grid;grid-template-columns:1.3em 1fr;font-size:17px;line-height:1.45}.truths li::before{content:counter(t);color:var(--mid)}
+.goals h2{font-size:clamp(25px,2.7vw,34px);line-height:1.12;margin-bottom:clamp(24px,2.6vw,36px)}
+.path{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.path li{position:relative;padding:34px 20px 0 0}
+.path li::before{content:"";position:absolute;left:0;right:0;top:8px;border-top:2px dashed var(--faint)}.path li:last-child::before{right:30%}
+.path li::after{content:"";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);box-sizing:border-box}.path li:first-child::after{background:var(--maize)}
+.path b{display:block;font-weight:500;font-size:clamp(20px,2vw,26px);letter-spacing:-.03em}.path li>span{display:block;margin-top:4px;font-size:16px;line-height:1.45}
+@media(max-width:600px){.path{grid-template-columns:1fr}.path li{padding:0 0 34px 36px}.path li::before{left:8px;right:auto;top:8px;bottom:-8px;border-top:0;border-left:2px dashed var(--faint)}.path li:last-child::before{display:none}.path b{line-height:18px}.path li>span{margin-top:8px}}
 .list{list-style:none;border-top:1px solid var(--line)}
 .list li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
 .list b{letter-spacing:-.01em}.list span{color:var(--mid)}
