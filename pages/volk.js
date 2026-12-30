@@ -6,7 +6,7 @@ PAGES.volk = {
   <section class="sec"><h2>They could see that something was happening, but not why</h2><div>
     <p>Volk ran on Excel. A number would move, and nobody could follow it back to the reason.</p>
     <p>Company data lived in Sage, the system the company runs on. But that data is typed in by hand, and different people did the same task in slightly different ways. Before anything could be charted, it had to agree with itself.</p>
-    <p>Most importantly, the real answers to what was working and what was not was there, but it was a few layers too deep in the data for the naked eye, or a spreadsheet, to reveal.</p></div></section>
+    <p>Most importantly, the real answers to what was working and what was not were there, but they were a few layers too deep in the data for the naked eye, or a spreadsheet, to reveal.</p></div></section>
   <section class="sec"><h2>What I built, summer by summer</h2><ol class="list">
     <li><b>2024</b><span>Product catalogs, created and delivered to key accounts.</span></li>
     <li><b>2025</b><span>An inventory management system for tracking what comes in and what goes out, plus time in purchasing alongside a manager to keep orders and stock on track.</span></li>

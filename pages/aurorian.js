@@ -1,5 +1,5 @@
 PAGES.aurorian = {
-  lede: 'Your life in orbit. A gamified planet that uses dopamine to encourage discipline and habit building.',
+  lede: 'Your life in orbit. A gamified planner that uses dopamine to encourage discipline and habit building.',
   facts: [['Role', 'Founder and developer'], ['Built with', 'Three.js, React, PostgreSQL'], ['Try it', '<a href="https://myaurorian.com" target="_blank" rel="noopener">myaurorian.com</a>']],
   body: `
   <section class="wide"><figure><img class="shot" src="img/aurorian-system.jpg" width="1440" height="900" alt="Aurorian’s welcome screen. Four planets named Health, School, Friends and Creative orbit a bright star, beside a checklist of finished missions"><figcaption class="note">Aurorian’s opening screen. Name what matters to you, check off a few missions, and watch the planets come alive.</figcaption></figure></section>

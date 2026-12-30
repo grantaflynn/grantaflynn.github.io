@@ -3,7 +3,7 @@ PAGES.michigan = {
   facts: [['Studying', 'Data science, College of LSA'], ['Minor', 'Entrepreneurship'], ['GPA', '3.5 of 4.0'], ['Graduating', 'May 2028']],
   body: `
   <section class="say">
-    <p>Data science to me brings together a variety of skills that are all meaningful and valuable. Communication, math, programming, business, logic. Data science delivers tangible and insightful change to organizations or proccesses, and that is where the excitement lies for me.</p></section>
+    <p>Data science to me brings together a variety of skills that are all meaningful and valuable. Communication, math, programming, business, logic. Data science delivers tangible and insightful change to organizations or processes, and that is where the excitement lies for me.</p></section>
   <section class="wide"><div class="terms" id="terms"></div><p class="note" style="margin-top:14px">Five semesters done, three to go.</p></section>
   <section class="sec"><h2>What I’ve studied</h2><ul class="list">
     <li><b>Statistics</b><span>Statistics and AI, applied regression</span></li>

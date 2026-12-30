@@ -38,10 +38,11 @@ button{cursor:pointer;touch-action:manipulation;background:none;border:0;padding
 
 /* top */
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;height:80px;font-size:16px;position:relative;z-index:3;transition:opacity .3s}
-.me{display:flex;align-items:center;gap:12px;font-weight:500}
+.me{display:flex;align-items:center;gap:12px;font-weight:500;white-space:nowrap}
 .me img{border-radius:50%;width:36px;height:36px;object-fit:cover}
 nav{display:flex;gap:clamp(16px,2.4vw,32px)}
 nav a{padding:10px 0;color:var(--mid);transition:color .2s}nav a:hover{color:var(--ink)}
+.dl svg{width:14px;height:14px;margin-left:5px;vertical-align:-1.5px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .hero{padding-top:clamp(10px,2.2vw,30px);transition:opacity .3s}
 .hero h1{font-size:clamp(40px,5vw,80px);letter-spacing:-.045em;line-height:1.04}.hero h1 span{white-space:nowrap}
 .hero p{font-size:clamp(16px,1.3vw,18px);line-height:1.5;color:var(--mid);margin-top:clamp(20px,2vw,28px)}.hero .sub{font-size:clamp(19px,1.65vw,24px);line-height:1.38;letter-spacing:-.02em;color:var(--ink);max-width:max(28em,50%);margin-top:clamp(12px,1.2vw,18px);text-wrap:pretty}
@@ -171,12 +172,14 @@ footer h2{color:var(--mid);font-size:20px;letter-spacing:-.015em}
   .inside{grid-template-columns:minmax(0,1fr)}.hero p:not(.sub){max-width:36em}
 }
 @media(max-width:600px){
-  .hero h1{font-size:min(9vw,40px)}
+  .hero h1{font-size:min(8.1vw,40px)}
   body{font-size:16px}
+  .ends span{flex-basis:100%}
   .top{height:64px;font-size:15px}.me img{width:32px;height:32px}
   .facts div,.list li{grid-template-columns:minmax(0,1fr)}
   #page .meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
 }
+@media(max-width:380px){.me{font-size:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important;animation:none!important}}
 
 /* ---------- pieces used on single pages ---------- */
