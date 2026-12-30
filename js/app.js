@@ -4,6 +4,7 @@
   const home = $('#home'), view = $('#view'), slots = $('#slots'), cap = $('#cap'), page = $('#page');
   const DISC = id => `<span class="disc"><img src="img/disc.webp" alt="" width="900" height="900"><img class="label" src="img/labels/${id}.webp" alt="" width="340" height="340"></span>`;
   const slim = matchMedia('(min-width:620px)'), COVER = id => `img/${slim.matches ? 'covers' : 'covers-wide'}/${id}.webp`; // a phone gets bigger type on its sleeves
+  const PLACES = ['contact', 'books']; // spots on the home page that a link can point to
   const turn = () => Deck.S.pos * 200 % 360; // 33⅓ turns a minute is 200 degrees a second
 
   /* ---------- the shelf: where everything stands, in pixels from the top left of the page ---------- */
@@ -69,13 +70,13 @@
   };
   const showHome = id => {
     const from = shown, g = from && spot(); ++job; close(); flying = null; shown = null; page.hidden = true; page.innerHTML = ''; page.className = ''; home.hidden = false; home.classList.remove('away'); document.body.classList.remove('in', 'fly', 'past'); document.title = 'Grant Flynn';
-    if (id === 'contact') $('#contact').scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: homeY, behavior: 'instant' });
+    if (PLACES.includes(id)) $('#' + id).scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: homeY, behavior: 'instant' });
     lay(); if (lib) { lib.onframe = null; lib.sleep(false); lib.lean(0, 0); if (from) lib.put(from, { ...g, y: Math.max(-g.size * .6, g.y) + scrollY }, Deck.S.id === from ? turn() : 0); }
     if (from) slot[from].focus({ preventScroll: true }); paint();
   };
   const route = first => {
     const id = location.hash.slice(1); if (byId[id]) { if (shown !== id) showPage(id); else if (!first) scrollTo({ top: 0 }); return; }
-    if (shown) return showHome(id); if (id === 'contact') $('#contact').scrollIntoView(); else if (!first) scrollTo({ top: 0 });
+    if (shown) return showHome(id); if (PLACES.includes(id)) $('#' + id).scrollIntoView(); else if (!first) scrollTo({ top: 0 });
   };
   addEventListener('hashchange', () => route(false));
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && shown && a.hash === '#contact') { e.preventDefault(); return $('#contact').scrollIntoView(); } if (a && !e.defaultPrevented && a.getAttribute('href') === location.hash) { e.preventDefault(); route(false); } });

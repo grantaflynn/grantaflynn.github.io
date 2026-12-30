@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Grant Flynn</title>
-<meta name="claude:search" content="Personal website and portfolio of Grant Flynn, laid out as a record library. A 3D shelf holds twelve thin vinyl sleeves, one for each job, project and club, with photographic covers. Pick one and the record slides out and opens its page, where you can read the story and play its own song. White page, plain black type. Also: interactive résumé, CV, 3D vinyl shelf, record store, portfolio site.">
+<meta name="claude:search" content="Personal website and portfolio of Grant Flynn, laid out as a record library. A 3D shelf holds thirteen thin vinyl sleeves, one for each job, project and club, plus travel, with photographic covers. Pick one and the record slides out and opens its page, where you can read the story and play its own song. Below it is a bookshelf with a reading list. White page, plain black type. Also: interactive résumé, CV, 3D vinyl shelf, record store, portfolio site.">
 <meta name="description" content="Grant Flynn is a junior studying data science and entrepreneurship at the University of Michigan. Immerse yourself in his resume by picking an experience and exploring.">
 <link rel="canonical" href="https://grantaflynn.github.io/">
 <meta property="og:type" content="website">
@@ -14,13 +14,13 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A shelf of twelve records, one for each experience, ending with a portrait of Grant Flynn">
+<meta property="og:image:alt" content="A shelf of thirteen records, one for each experience, ending with a portrait of Grant Flynn">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffcb05'/%3E%3Cpath d='M12 9.5v13l11-6.5z' fill='%23101010'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
+<link rel="stylesheet" href="css/site.css?v=3">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -39,6 +39,10 @@
   <canvas id="view" aria-hidden="true"></canvas>
   <ul id="slots" aria-label="The records"></ul>
   <p id="cap" aria-hidden="true"></p>
+  <section id="books" hidden>
+    <div class="wrap"><h2>Bookshelf</h2></div>
+    <div class="stage"><canvas aria-hidden="true"></canvas><ol></ol><p class="said" aria-hidden="true"></p></div>
+  </section>
 </main>
 
 <main id="page" hidden></main>
@@ -55,7 +59,7 @@
 <script src="js/score.js"></script>
 <script src="js/player.js"></script>
 <script src="js/music.js"></script>
-<script src="js/records.js"></script>
+<script src="js/records.js?v=3"></script>
 <script src="pages/deca.js"></script>
 <script src="pages/good-cheer.js"></script>
 <script src="pages/volk.js"></script>
@@ -66,9 +70,11 @@
 <script src="pages/data-science-team.js"></script>
 <script src="pages/maize-digital.js"></script>
 <script src="pages/aurorian.js"></script>
+<script src="pages/travel.js"></script>
 <script src="pages/future.js"></script>
 <script src="pages/grant-flynn.js"></script>
 <script src="js/library.js"></script>
-<script src="js/app.js?v=2"></script>
+<script src="js/app.js?v=3"></script>
+<script src="js/books.js?v=3"></script>
 </body>
 </html>

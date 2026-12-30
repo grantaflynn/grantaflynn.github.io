@@ -66,6 +66,13 @@ html.kb .solid .slot:focus-visible{outline:2px solid var(--ink);outline-offset:4
 #cap{position:absolute;z-index:2;max-width:min(68em,calc(100vw - 80px));text-wrap:pretty;font-size:17px;line-height:1.5;color:var(--mid);transition:opacity .2s;pointer-events:none}#cap b{color:var(--ink);margin-right:8px}
 .away .hero,.away #cap,.away .slot{opacity:0;pointer-events:none}.fly footer{opacity:0;pointer-events:none;transition:opacity .3s}
 
+/* the bookshelf. Placed by books.js, the same way */
+#books{position:relative;transition:opacity .3s;padding-block:clamp(56px,7vw,110px) 90px}.away #books{opacity:0;pointer-events:none}
+#books .wrap{max-width:1672px}
+.stage{position:relative;margin-top:clamp(8px,1vw,16px)}.stage>canvas{position:absolute;left:0;top:0;width:100%;display:block;pointer-events:none;opacity:0;transition:opacity .5s}#books.solid .stage>canvas{opacity:1}
+.stage ol{list-style:none}.book{position:absolute;overflow:hidden;-webkit-tap-highlight-color:transparent}.book canvas{display:block;width:100%;height:100%}.book:focus-visible{outline-offset:2px;border-radius:2px}
+.said{position:absolute;z-index:1;font-size:17px;line-height:1.5;color:var(--mid);max-width:68em;text-wrap:pretty;pointer-events:none}.said b{color:var(--ink);margin-right:8px}.said.long{background:var(--paper);padding-bottom:10px;box-shadow:0 12px 14px -6px var(--paper)}
+
 /* a sleeve facing you, with its disc */
 .sleeve{position:relative;aspect-ratio:1;width:67.6%;cursor:pointer}
 .sleeve .front{position:relative;width:100%;height:100%;box-shadow:0 38px 70px -26px rgb(23 20 15/.42),0 3px 10px -1px rgb(23 20 15/.14)}
@@ -232,3 +239,14 @@ footer h2{color:var(--mid);font-size:20px;letter-spacing:-.015em}
   .terms{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px}.terms i{height:44px}
   .stems .lane{height:60px}
 }
+
+/* photo albums, on the Travel page */
+.album{container-type:inline-size}.album-top{display:flex;align-items:center;gap:8px;margin-bottom:clamp(14px,1.6vw,20px)}.album-top h2{font-size:clamp(25px,2.7vw,34px);line-height:1.12;margin-right:auto}
+.count{white-space:nowrap;flex:none;font-variant-numeric:tabular-nums;margin-right:8px}.turn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1px #cfcfcb;transition:box-shadow .2s}.turn:hover{box-shadow:inset 0 0 0 1px var(--ink)}.back-one .arrow{transform:rotate(180deg)}
+/* the open photo shows whole; the others share the room that is left, like sleeves on the shelf */
+.frames{display:flex;gap:8px;height:min(50cqw,640px);touch-action:pan-y}
+.frame{flex:1 1 0px;min-width:0;min-height:0;padding:0;overflow:hidden;border-radius:10px;background:var(--wash);transition:flex .7s var(--ease);cursor:pointer}.frame.on{flex:0 0 calc(min(50cqw,640px)*var(--r))}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}
+@media(hover:hover){.frame:not(.on):hover{flex-grow:1.18;transition-duration:.35s}}
+@container(max-width:600px){.album-top h2{font-size:21px}.count{margin-right:4px}.frames{flex-direction:column;height:calc(133.4cqw + 128px)}.frame.on{flex-basis:calc(100cqw/var(--r))}}
+.album+.album{padding-top:clamp(64px,8vw,116px)}

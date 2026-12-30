@@ -11,6 +11,7 @@ const RECORDS = [
   { id: 'deca', name: 'DECA', when: '2020 to 2024, all through high school', plays: 'Piano, bass, drums and finger snaps', line: 'Two-time national champion in a team decision making event.' },
   { id: 'good-cheer', name: 'Operation Good Cheer', when: '2021 to 2024', plays: 'Vibraphone, piano, strings and tambourine', line: 'President of Operation Good Cheer chapter connecting underprivileged children in Detroit with holiday gifts.' },
   { id: 'cupboard', name: 'Maize and Blue Cupboard', when: '2020 to 2021, and August 2026 to now', plays: 'Guitar, vibraphone, bass and shaker', line: 'Volunteer at a University of Michigan food pantry for students.' },
+  { id: 'travel', name: 'Travel', plays: 'Guitar, saxophone, vibraphone and shaker', line: 'Where I’ve been and what it means' },
   { id: 'future', name: 'My Future', plays: 'Piano, strings, horns, bass and drums', line: 'Read about what I see myself doing in the future!' },
   { id: 'grant-flynn', name: 'Grant Flynn', when: 'Still recording', plays: 'The whole band', line: 'Who I am, what I do, and what my future might look like.' }
 ];
