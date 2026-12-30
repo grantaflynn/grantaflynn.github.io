@@ -44,7 +44,7 @@ nav{display:flex;gap:clamp(16px,2.4vw,32px)}
 nav a{padding:10px 0;color:var(--mid);transition:color .2s}nav a:hover{color:var(--ink)}
 .hero{padding-top:clamp(10px,2.2vw,30px);transition:opacity .3s}
 .hero h1{font-size:clamp(40px,5vw,80px);letter-spacing:-.045em;line-height:1.04}.hero h1 span{white-space:nowrap}
-.hero p{font-size:clamp(16px,1.3vw,18px);line-height:1.5;color:var(--mid);margin-top:clamp(20px,2vw,28px)}.hero .sub{font-size:clamp(19px,1.65vw,24px);line-height:1.38;letter-spacing:-.02em;color:var(--ink);max-width:44em;margin-top:clamp(12px,1.2vw,18px);text-wrap:pretty}
+.hero p{font-size:clamp(16px,1.3vw,18px);line-height:1.5;color:var(--mid);margin-top:clamp(20px,2vw,28px)}.hero .sub{font-size:clamp(19px,1.65vw,24px);line-height:1.38;letter-spacing:-.02em;color:var(--ink);max-width:max(28em,50%);margin-top:clamp(12px,1.2vw,18px);text-wrap:pretty}
 
 .top,.hero,body:not(.in)>footer{max-width:1672px}
 
