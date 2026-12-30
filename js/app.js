@@ -50,7 +50,7 @@
         <div class="intro"><h1 tabindex="-1">${r.name}</h1><p class="lede">${P.lede || r.line}</p>
           <div class="acts"><button class="btn" id="go">${PLAY}<span>Play the record</span></button><p class="note">${r.plays}</p></div><p class="note" id="sorry" hidden>The record didn't load. Check your connection and press play again.</p></div>
       </div>
-      ${P.meta || `<dl class="meta"><div><dt>When</dt><dd>${r.when}</dd></div>${(P.facts || []).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`}
+      ${P.meta ?? `<dl class="meta"><div><dt>When</dt><dd>${r.when}</dd></div>${(P.facts || []).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`}
       ${P.body || ''}
       <a class="next" href="#${next.id}"><img src="${COVER(next.id)}" alt="" width="1024" height="1024" loading="lazy"><span><small>Next record</small><b>${next.name}</b></span>${ARROW}</a>
     </div>`;
