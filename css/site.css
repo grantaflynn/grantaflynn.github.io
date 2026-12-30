@@ -56,7 +56,7 @@ nav a{padding:10px 0;color:var(--mid);transition:color .2s}nav a:hover{color:var
 .slot img{height:100%;width:auto;max-width:none;box-shadow:0 0 0 1px #0001}
 .solid #view{opacity:1}.solid .slot img{opacity:0;transition:opacity .4s .3s}
 html.kb .solid .slot:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
-#cap{position:absolute;z-index:2;max-width:min(62em,calc(100vw - 80px));text-wrap:pretty;font-size:18px;line-height:1.5;color:var(--mid);transition:opacity .2s;pointer-events:none}#cap b{color:var(--ink);margin-right:8px}
+#cap{position:absolute;z-index:2;max-width:min(68em,calc(100vw - 80px));text-wrap:pretty;font-size:17px;line-height:1.5;color:var(--mid);transition:opacity .2s;pointer-events:none}#cap b{color:var(--ink);margin-right:8px}
 .away .hero,.away #cap,.away .slot{opacity:0;pointer-events:none}.fly .top,.fly footer{opacity:0;pointer-events:none;transition:opacity .3s}
 
 /* a sleeve facing you, with its disc */

@@ -15,14 +15,17 @@ const Library = (() => {
   float edge(float x){ float s=sign(x),a=abs(x); x=1.+(.278393+(.230389+.078108*a*a)*a)*a; x*=x; return s-s/(x*x); }
   float blur(vec2 p,vec2 h,float s){ vec2 a=vec2(edge((p.x+h.x)/s),edge((p.y+h.y)/s)), b=vec2(edge((p.x-h.x)/s),edge((p.y-h.y)/s)); return .25*(a.x-b.x)*(a.y-b.y); }
   void main(){
-    if(kind==2){ if(at.x<rect.x||at.x>rect.y||at.z<rect.z||at.z>rect.w) discard; o=vec4(tint.rgb*0.,1.-mix(1.,texture(shade,uv).r,k)); return; } // the shade a record throws on the shelf
+    if(kind==2){ if(at.x<rect.x||at.x>rect.y||at.z<rect.z||at.z>rect.w) discard; o=vec4(tint.rgb,1.)*(1.-mix(1.,texture(shade,uv).r,k)); return; } // the shade a record throws on the shelf
     if(kind==3){ o=vec4(tint.rgb,1.)*tint.a; return; }
     if(kind==5){ float a=blur(at.xy-rect.xy,rect.zw,k*.70711*2.)*tint.a; o=vec4(tint.rgb,1.)*a; return; }                                    // a soft shadow, the same sum a browser does
+    if(kind==6||kind==7){ // the board: its front edge, a little rounded, and its top, darker toward the wall
+      vec3 c=tint.rgb*mix(vec3(1.),texture(pic,vec2(at.x*rect.x+rect.z,(kind==7?at.z:at.y+rect.w)*rect.y)).rgb,k); float y=uv.y, l=kind==7?mix(.74,1.,smoothstep(1.,.3,y))+.05*smoothstep(.07,.0,y):mix(.80,.92,smoothstep(0.,.6,y))+.12*smoothstep(.82,.95,y)-.14*smoothstep(.08,0.,y);
+      o=vec4(min(c*l,1.),1.); return; }
+    if(kind==8){ float a=smoothstep(0.,1.,uv.y); a=tint.a*a*a*a; a+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.*step(.004,a); o=vec4(tint.rgb,1.)*max(0.,a); return; } // the board's shadow on the wall below it, with a little noise so it has no bands
     vec3 n=normalize(face), v=normalize(eye-at); float l=mix(1.,min(1.,.50+.50*max(dot(n,light),0.)/light.z),k2);
     if(kind==4){ vec4 t=texture(pic,uv); float d=k; vec3 c=t.rgb*mix(1.,mix(.42,1.,smoothstep(d-.01,d+.16,uv.x)),step(.001,d)); o=vec4(c*tint.rgb,t.a)*vec4(tint.a); return; }     // the disc, darker where the sleeve hangs over it
     vec3 c=tint.rgb; if(kind==0) c*=texture(pic,uv).rgb;
     if(kind==0||kind==1) l*=mix(1.,texture(shade,uv).r,k);
-    if(kind==6) l*=mix(.86,1.,smoothstep(0.,.75,uv.y));
     vec3 r=reflect(-v,n); float box=smoothstep(.45,.72,r.x)*smoothstep(.98,.86,r.x)*smoothstep(-.45,.05,r.y)*smoothstep(.95,.5,r.y)*step(0.,r.z);
     c=c*l*glow+vec3(box*.10*float(kind==0)); o=vec4(min(c,1.),1.);
   }`;
@@ -70,9 +73,10 @@ const Library = (() => {
       U = Object.fromEntries(['view', 'body', 'pic', 'shade', 'kind', 'tint', 'rect', 'face', 'eye', 'light', 'k', 'k2', 'glow'].map(n => [n, gl.getUniformLocation(prog, n)]));
       const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-.5, -.5, .5, -.5, -.5, .5, .5, .5]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
       gl.uniform1i(U.pic, 0); gl.uniform1i(U.shade, 1); gl.uniform3fv(U.light, LIGHT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthFunc(gl.LEQUAL); gl.clearColor(0, 0, 0, 0);
-      white = texture(new Uint8Array([255]), 1); ground = texture(shadeOfFloor ||= floorShade(120), 120); tiles = {}; for (const k in pics) st[k] = texture(pics[k]);
+      white = texture(new Uint8Array([255]), 1); ground = texture(shadeOfFloor ||= floorShade(120), 120); tiles = {}; for (const k in pics) load(k);
     };
-    const picture = async (key, url) => { if (pics[key]) return; pics[key] = await get(url); st[key] = texture(pics[key]); draw(); };
+    const load = key => { st[key] = texture(pics[key]); if (key === 'board') for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.MIRRORED_REPEAT); };
+    const picture = async (key, url) => { if (pics[key]) return; pics[key] = await get(url); load(key); draw(); };
     const tile = (gap, rights) => tiles[gap.toFixed(3) + rights] ||= texture(cardShade(28, gap, rights), 28);
     setUp(); canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); raf = -1; }); canvas.addEventListener('webglcontextrestored', () => { setUp(); raf = 0; draw(); });
 
@@ -115,10 +119,10 @@ const Library = (() => {
       for (const id in recs) { const r = recs[id], me = out === id; glide(r, 'p', me ? 1 : 0, me ? 6.4 : 7, .0006); glide(r, 'lift', out ? 0 : r.to, 13, .003); if (r.p > 0 && (!top || r.p > top.p)) top = r; }
       gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); const S = P.S, deep = S * .80, lip = P.lip, th = P.board;
       for (const row of P.rows) {
-        const e = eyeFor(row), x0 = P.left, x1 = P.right, w = x1 - x0, y = -row.y, cx = (x0 + x1) / 2, rect = [x0, x1, -deep, lip]; gl.uniformMatrix4fv(U.view, false, viewFor(e)); gl.uniform3fv(U.eye, e);
-        gl.disable(gl.DEPTH_TEST); quad([cx + 10, y - 26 - th, -deep], [1, 0, 0], UP, w + 260, 260, 5, { rect: [cx + 8, y - th - 14, w / 2 - 26, 6], k: 15, tint: [.12, .11, .09, .30] }); // the shelf's own shadow on the wall
-        gl.enable(gl.DEPTH_TEST); quad([cx, y, (lip - deep) / 2], [1, 0, 0], [0, 0, -1], w, lip + deep, 1, { tint: P.top, k2: 0 }); quad([cx, y - th / 2, lip], [1, 0, 0], UP, w, th, 6, { tint: P.front, k2: 0 });
-        gl.depthMask(false); for (const r of row.records) { const o = recs[r], k = 1 - smooth(0, .34, o.p), q = S * (.95 * smooth(0, .5, o.p) + o.lift * .15); if (k > .001) quad([o.home.x + .2 * S - R0[0] * q, y + .3, -R0[2] * q], [1, 0, 0], [0, 0, -1], 3 * S, 3 * S, 2, { shade: ground, rect, k }); } gl.depthMask(true);
+        const e = eyeFor(row), x0 = -P.W * .4, x1 = P.W * 1.4, w = x1 - x0, y = -row.y, cx = (x0 + x1) / 2, rect = [x0, x1, -deep, lip], grain = [1 / (3.6 * S), 1 / (.9 * S), row.y * .0021, lip - y]; gl.uniformMatrix4fv(U.view, false, viewFor(e)); gl.uniform3fv(U.eye, e); // the board runs off both sides of the page
+        gl.disable(gl.DEPTH_TEST); quad([cx, y - th - S * .30, -deep], [1, 0, 0], UP, w, S * .60, 8, { tint: P.cast });
+        gl.enable(gl.DEPTH_TEST); quad([cx, y, (lip - deep) / 2], [1, 0, 0], [0, 0, -1], w, lip + deep, 7, { tint: P.top, rect: grain, pic: st.board, k: 1 }); quad([cx, y - th / 2, lip], [1, 0, 0], UP, w, th, 6, { tint: P.front, rect: grain, pic: st.board, k: 1 });
+        gl.depthMask(false); for (const r of row.records) { const o = recs[r], k = 1 - smooth(0, .34, o.p), q = S * (.95 * smooth(0, .5, o.p) + o.lift * .15); if (k > .001) quad([o.home.x + .2 * S - R0[0] * q, y + .3, -R0[2] * q], [1, 0, 0], [0, 0, -1], 3 * S, 3 * S, 2, { shade: ground, rect, k: k * P.dark, tint: P.shadow }); } gl.depthMask(true);
         for (const r of row.records) if (recs[r] !== top) record(recs[r], pose(recs[r]));
       }
       const veil = top ? smooth(.16, .72, top.p) : 0;

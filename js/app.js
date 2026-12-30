@@ -10,17 +10,18 @@
   slots.innerHTML = RECORDS.map(r => `<li><a class="slot" href="#${r.id}" data-id="${r.id}" aria-label="${r.name}. ${r.line}"><img src="${COVER(r.id)}" alt=""></a></li>`).join('');
   const slot = Object.fromEntries($$('.slot').map(e => [e.dataset.id, e]));
   let plan = null, lib = null, shown = null, flying = null, homeY = 0, lastW = 0, built = '';
+  const BOARD = { top: [1.03, 1.03, 1.03, 1], front: [1.02, 1.02, 1.02, 1], cast: [.13, .10, .07, .34], shadow: [.16, .09, .04, 1], dark: .9 }; // pale oak, and the shadows on and under it
   const measure = () => {
     const W = root.clientWidth, vh = innerHeight, top = $('.hero').getBoundingClientRect().bottom + scrollY, wide = W >= 1000, each = wide ? ORDER.length : W < 620 ? 4 : 6, side = Math.max(20, Math.min(W * .05, 56), (W - 1560) / 2), inner = W - 2 * side, count = Math.ceil(ORDER.length / each);
-    const S = Math.round(wide ? Math.max(230, Math.min(inner * .32, vh - top - 150, 540)) : inner * (each === 6 ? .39 : .52)), board = Math.max(7, Math.round(S * .026)), gap = (inner - S * .60 - S * .06) / (each - 1), pitch = S + board + (each === 4 ? 44 : 60), y0 = top + (each === 4 ? 26 : 44) + (wide ? Math.max(0, vh - top - S - board - 190) * .4 : 0);
+    const S = Math.round(wide ? Math.max(230, Math.min(inner * .32, vh - top - 150, 540)) : inner * (each === 6 ? .39 : .52)), board = Math.max(11, Math.round(S * .054)), gap = (inner - S * .60 - S * .06) / (each - 1), pitch = S + board + (each === 4 ? 44 : 60), y0 = top + (each === 4 ? 36 : 56) + (wide ? Math.max(0, vh - top - S - board - 190) * .4 : 0);
     const rows = Array.from({ length: count }, (_, i) => ({ y: Math.round(y0 + S + i * pitch), records: ORDER.slice(i * each, (i + 1) * each), x: Array.from({ length: each }, (_, j) => side + S * .035 + j * gap) }));
     const end = rows.at(-1).y + board;
-    return { W, S, gap, board, rows, left: side, right: W - side, lip: S * .05, dist: S * 4.6, eye: { x: W * .5 + inner * (wide ? .30 : .34), up: S * 1.22 }, end, H: Math.round(Math.max(end + (wide ? 130 : 60), vh)), top: [.955, .953, .945, 1], front: [.93, .926, .915, 1] };
+    return { W, S, gap, board, rows, left: side, right: W - side, lip: S * .05, dist: S * 4.6, eye: { x: W * .5 + inner * (wide ? .30 : .34), up: S * 1.22 }, end, H: Math.round(Math.max(end + (wide ? 130 : 60), vh)), ...BOARD };
   };
   const set = (e, b) => { for (const k in b) e.style[k] = b[k] + 'px'; };
   const lay = () => {
     if (home.hidden) return; const p = plan = measure(); set($('#space'), { height: p.end + (p.rows.length > 1 ? 40 : 100) - ($('.hero').getBoundingClientRect().bottom + scrollY) }); view.style.height = p.H + 'px';
-    for (const row of p.rows) row.records.forEach((id, i) => set(slot[id], { left: row.x[i] - 3, top: row.y - p.S, width: i < row.records.length - 1 ? p.gap : p.S * .62, height: p.S })); set(cap, { top: p.end + 30, left: p.left });
+    for (const row of p.rows) row.records.forEach((id, i) => set(slot[id], { left: row.x[i] - 3, top: row.y - p.S, width: i < row.records.length - 1 ? p.gap : p.S * .62, height: p.S })); set(cap, { top: p.end + 24, left: p.left });
     if (lib) { const key = JSON.stringify(p); if (key !== built) { built = key; lib.build(p); } }
   };
   const tell = id => { const r = byId[id]; cap.innerHTML = r ? `<b>${r.name}</b> ${r.line}` : ''; };
@@ -97,7 +98,7 @@
   Deck.on(paint); route(true); document.fonts.ready.then(lay);
   (async () => {
     try {
-      const l = await Library.make({ canvas: view, ids: ORDER, calm }); await Promise.all(ORDER.map(id => l.picture(id, COVER(id)))); lib = l; if (shown) lib.sleep(true); lay();
+      const l = await Library.make({ canvas: view, ids: ORDER, calm }); await Promise.all([l.picture('board', 'img/oak.webp'), ...ORDER.map(id => l.picture(id, COVER(id)))]); lib = l; if (shown) lib.sleep(true); lay();
       if (!calm) lib.lean(-.9, 0, true); requestAnimationFrame(() => requestAnimationFrame(() => { home.classList.add('solid'); lib.lean(0, 0); })); await l.picture('disc', 'img/disc.webp'); for (const id of ORDER) await l.picture('label-' + id, `img/labels/${id}.webp`);
     } catch (e) { console.warn('The flat shelf stays:', e.message); }
   })();
