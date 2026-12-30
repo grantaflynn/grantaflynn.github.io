@@ -29,7 +29,7 @@
   if (matchMedia('(hover:hover)').matches && !calm) home.addEventListener('pointermove', e => { if (lib && !flying) lib.lean(e.clientX / innerWidth - .5, .5 - e.clientY / innerHeight); });
 
   /* ---------- what is playing ---------- */
-  let near = true, dockId = null; const see = new IntersectionObserver(es => { near = es.at(-1).isIntersecting; page.classList.toggle('past', !near); paint(); }, { rootMargin: '-70px 0px 0px' });
+  let near = true, dockId = null; const see = new IntersectionObserver(es => { near = es.at(-1).isIntersecting; document.body.classList.toggle('past', !!shown && !near); paint(); }, { rootMargin: '-70px 0px 0px' });
   const paint = () => {
     const d = Deck.S, live = Deck.live, mine = shown && shown === d.id; $('#dock').hidden = !live || mine && near || !!flying;
     if (byId[d.id] && dockId !== d.id) { dockId = d.id; $('#d-disc').innerHTML = DISC(d.id); $('#d-name').textContent = byId[d.id].name; $('#d-open').href = '#' + d.id; }
@@ -43,8 +43,7 @@
   /* ---------- a record's own page ---------- */
   const pageHTML = r => {
     const P = PAGES[r.id] || {}, next = byId[ORDER[(ORDER.indexOf(r.id) + 1) % ORDER.length]];
-    return `<div class="bar"><div class="wrap"><a class="back" href="#records">${ARROW}<span>Back to the shelf</span></a><b>${r.name}</b></div></div>
-    <div class="wrap">
+    return `<div class="wrap">
       <div class="inside">
         <div class="sleeve">${DISC(r.id)}<img class="front" src="${COVER(r.id)}" alt="" width="1024" height="1024"></div>
         <div class="intro"><h1 tabindex="-1">${r.name}</h1><p class="lede">${P.lede || r.line}</p>
@@ -60,26 +59,26 @@
   const spot = () => { const b = $('.front', page).getBoundingClientRect(), d = $('.sleeve .disc', page).getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, size: b.width, peek: (d.left + d.width / 2 - b.left) / b.width - .5 }; };
   const showPage = id => {
     const r = byId[id], fly = !shown && lib && !calm && !home.hidden && home.classList.contains('solid'), me = ++job; close(); if (!shown) homeY = scrollY; shown = id; near = true; const y = scrollY;
-    page.innerHTML = pageHTML(r); page.hidden = false; page.className = ''; document.title = r.id === 'grant-flynn' ? 'About Grant Flynn' : r.name + ', Grant Flynn'; tell(null);
+    page.innerHTML = pageHTML(r); page.hidden = false; page.className = ''; document.body.classList.remove('past'); $('#where').textContent = r.name; document.title = r.id === 'grant-flynn' ? 'About Grant Flynn' : r.name + ', Grant Flynn'; tell(null);
     const P = PAGES[id]; leave = [() => see.disconnect(), P && P.mount ? P.mount(page) : null]; see.observe($('.sleeve', page)); $('#go').onclick = $('.sleeve', page).onclick = () => Deck.toggle(id, 0);
     const land = () => { if (me !== job) return; flying = null; home.hidden = true; home.classList.remove('away'); document.body.classList.remove('fly'); page.classList.remove('over', 'coming'); page.style.top = ''; page.classList.add('here'); document.body.classList.add('in'); if (lib) { lib.onframe = null; lib.sleep(true); } scrollTo({ top: 0, behavior: 'instant' }); $('h1', page).focus({ preventScroll: true }); paint(); };
     if (!fly) return land();
     /* the page waits, unseen, on top of the shelf, so the record knows where to land */
-    flying = id; page.classList.add('over'); page.style.top = y + 'px'; document.body.classList.add('fly'); const g = spot(); home.classList.add('away'); paint();
+    flying = id; page.classList.add('over'); page.style.top = y + $('.top').offsetHeight + 'px'; document.body.classList.add('fly'); const g = spot(); home.classList.add('away'); paint();
     lib.onframe = p => { if (p > .8) page.classList.add('coming'); if (p > .9985) land(); }; lib.pull(id, { ...g, y: g.y + y }, Deck.S.id === id ? turn() : 0);
   };
   const showHome = id => {
-    const from = shown, g = from && spot(); ++job; close(); flying = null; shown = null; page.hidden = true; page.innerHTML = ''; page.className = ''; home.hidden = false; home.classList.remove('away'); document.body.classList.remove('in', 'fly'); document.title = 'Grant Flynn';
+    const from = shown, g = from && spot(); ++job; close(); flying = null; shown = null; page.hidden = true; page.innerHTML = ''; page.className = ''; home.hidden = false; home.classList.remove('away'); document.body.classList.remove('in', 'fly', 'past'); document.title = 'Grant Flynn';
     if (id === 'contact') $('#contact').scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: homeY, behavior: 'instant' });
     lay(); if (lib) { lib.onframe = null; lib.sleep(false); lib.lean(0, 0); if (from) lib.put(from, { ...g, y: Math.max(-g.size * .6, g.y) + scrollY }, Deck.S.id === from ? turn() : 0); }
     if (from) slot[from].focus({ preventScroll: true }); paint();
   };
   const route = first => {
-    const id = location.hash.slice(1); if (byId[id]) { if (shown !== id) showPage(id); return; }
+    const id = location.hash.slice(1); if (byId[id]) { if (shown !== id) showPage(id); else if (!first) scrollTo({ top: 0 }); return; }
     if (shown) return showHome(id); if (id === 'contact') $('#contact').scrollIntoView(); else if (!first) scrollTo({ top: 0 });
   };
   addEventListener('hashchange', () => route(false));
-  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && !e.defaultPrevented && a.getAttribute('href') === location.hash) { e.preventDefault(); route(false); } });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && shown && a.hash === '#contact') { e.preventDefault(); return $('#contact').scrollIntoView(); } if (a && !e.defaultPrevented && a.getAttribute('href') === location.hash) { e.preventDefault(); route(false); } });
   addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return; if (shown) { if (e.key === 'Escape') location.hash = 'records'; else if (e.key === ' ' && (e.target === document.body || e.target.matches('h1'))) { e.preventDefault(); Deck.toggle(shown, 0); } return; }
     const i = ORDER.indexOf(document.activeElement?.dataset?.id), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (i >= 0 && d) { e.preventDefault(); slot[ORDER[(i + d + ORDER.length) % ORDER.length]].focus(); }
@@ -93,6 +92,7 @@
   };
 
   /* ---------- open the doors ---------- */
+  const down = () => root.classList.toggle('down', scrollY > 6); addEventListener('scroll', down, { passive: true }); down();
   addEventListener('keydown', () => root.classList.add('kb'), true); addEventListener('pointerdown', () => root.classList.remove('kb'), true);
   lay(); lastW = innerWidth; let wait = 0; addEventListener('resize', () => { if (innerWidth === lastW && matchMedia('(hover:none)').matches) return; lastW = innerWidth; clearTimeout(wait); wait = setTimeout(lay, 90); }); // a phone's address bar sliding away is not a resize
   Deck.on(paint); route(true); document.fonts.ready.then(lay);
