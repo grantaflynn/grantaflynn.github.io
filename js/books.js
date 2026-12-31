@@ -5,7 +5,7 @@
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k;
 
   /* ---------- the list ---------- */
-  const read = text => text.split(/\r?\n/).map(l => l.trim()).filter(l => l && l[0] !== '#').map(l => { const [title, author = '', ...note] = l.split('|').map(s => s.trim()); return { title, author, note: note.join(' | ') }; }).filter(b => b.title);
+  const read = text => text.split(/\r?\n/).map(l => l.trim()).filter(l => l && l[0] !== '#').map(l => { const [title, author = '', ...note] = l.split('|').map(s => s.trim()); const said = note.join(' | '); return { title, author, note: said, now: /\bcurrently reading\b/i.test(said) }; }).filter(b => b.title);
 
   /* ---------- how each book looks. The title decides, so a book keeps its look wherever it stands ---------- */
   const COLORS = [ // cloth or paper, and the ink on it
@@ -84,6 +84,8 @@
     for (const s of [1, -1]) grid(out, 1, 5, (u, v) => { const x = s > 0 ? mix(w - rim, w, u) : mix(-w, -w + rim, u), z = -v * b.d; return [[x, b.h, z], [.5, .5], topAt(x, z) * 1.02]; }, 3);
     grid(out, 5, 1, (u, v) => { const p = [-w + rim, b.h - drop * v, -u * b.d]; return [p, [.5, .5], topAt(p[0], p[2]) * mix(.95, .6, v)]; }, 3);
     grid(out, 12, 1, (u, v) => { const a = arc(u), c = arc(u, 1 - rim / w); const x = mix(c[0], a[0], 1 - v), z = mix(a[1] - rim, a[1], 1 - v); return [[x, b.h, z], [.5, .5], topAt(x, z) * 1.04]; }, 3);
+    /* the one being read has a ribbon in it. It lies flat between the pages, then turns to face the room */
+    if (b.now) { const R = Math.min(b.t * .60, b.h * .080), L = Math.min(b.h * .150, P.H * 1.075 - b.h), notch = R * .42; grid(out, 8, 14, (u, v) => { const e = Math.abs(u * 2 - 1), s = v * (L - notch * (1 - e)), k = clamp(s / L), q = mix(.95, .12, k), side = (u - .5) * R, n = [Math.sin(q), 0, Math.cos(q)]; const p = [w * .04 + side * Math.cos(q), b.h - drop + s, -b.d * .17 - side * Math.sin(q) + L * .30 * k * k]; return [p, [u, v], light(p, n) * mix(.55, 1, clamp(v * 4))]; }, 9); }
     return out;
   };
   const floorOf = row => { const out = { v: [], i: [] }, Z = [P.lip, P.lip * .5, 0, -P.H * .03, -P.H * .055, -P.H * .09, -P.H * .16, -P.H * .3, -P.H * .5, -P.H * .72, -P.deep], a = row.books[0], z = row.books.at(-1), l = a.x - a.t / 2, r = (z.lean ? z.foot : z.x) + z.t / 2, X = []; for (let x = l - P.H * 1.3; x < r + P.H * 1.3; x += x < l - 20 || x > r + 20 ? 10 : 7) X.push(x);
@@ -100,6 +102,7 @@
     if(kind==6||kind==7){ vec3 c=vec3(1.03,1.03,1.03)*texture(pic,vec2(at.x*rect.x+rect.z,(kind==7?at.z:at.y+rect.w)*rect.y)).rgb; float y=uv.y, l=kind==7?mix(.74,1.,smoothstep(1.,.3,y))+.05*smoothstep(.07,.0,y):mix(.80,.92,smoothstep(0.,.6,y))+.12*smoothstep(.82,.95,y)-.14*smoothstep(.08,0.,y); o=vec4(min(c*l,1.),1.); return; } // the same board as the record shelf
     if(kind==8){ float a=smoothstep(0.,1.,uv.y); a=.34*a*a*a; a+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.*step(.004,a); o=vec4(vec3(.13,.10,.07),1.)*max(0.,a); return; }
     float l=pow(max(li,0.),.80); vec3 c;
+    if(kind==9){ float rib=.5+.5*sin(uv.y*150.), hem=smoothstep(.10,.04,min(uv.x,1.-uv.x)), sheen=smoothstep(.30,.0,abs(uv.y-.52)); c=vec3(.70,.115,.10)*(.94+.06*rib)*(1.-.14*hem)+vec3(.07,.035,.03)*sheen; o=vec4(min(c*l*1.06,1.),1.); return; }
     if(kind<=1){ c=texture(pic,uv).rgb; float e=smoothstep(.006,.0,min(uv.y,1.-uv.y)); c=mix(c,vec3(1.),e*.10); l*=1.-.30*smoothstep(.10,.0,min(uv.x,1.-uv.x)); if(kind==1){ float g=smoothstep(.34,.0,abs(uv.x-.70)); c+=vec3(.075)*g*g; } }
     else if(kind==4){ float s=fract(sin(floor(uv.x*46.)*91.7)*43758.5); c=vec3(.93,.895,.82)*(.90+.10*s); c=mix(c,paint*1.1,step(uv.y,.022)); }                      // pages, and the band at the head of them
     else { c=kind==2?texture(side,uv).rgb:paint; if(kind==2||uv.x!=.5){ float g=smoothstep(.020,.0,abs(uv.x-.062)); l*=1.-.26*g; l*=1.+.10*smoothstep(.02,.0,abs(uv.x-.092)); } }
@@ -138,7 +141,7 @@
   const start = async () => {
     let text = window.BOOK_LIST; if (!text) { const r = await fetch('books.txt', { cache: 'no-cache' }); if (!r.ok) return; text = await r.text(); } books = dress(read(text)); if (!books.length) return; box.hidden = false;
     const list = $('ol'), cap = $('.said'), canvas = $('canvas'), stage = $('.stage'); let shelf = null, open = null, W = 0;
-    list.innerHTML = ''; for (const b of books) { const li = document.createElement('li'), a = document.createElement('button'); a.type = 'button'; a.className = 'book'; a.tabIndex = b === books[0] ? 0 : -1; a.setAttribute('aria-label', [b.title, b.author && 'by ' + b.author, b.note].filter(Boolean).join(', ')); li.append(a); list.append(li); b.el = a; }
+    list.innerHTML = ''; for (const b of books) { const li = document.createElement('li'), a = document.createElement('button'); a.type = 'button'; a.className = b.now ? 'book now' : 'book'; a.tabIndex = b === books[0] ? 0 : -1; a.setAttribute('aria-label', [b.title, b.author && 'by ' + b.author, b.note].filter(Boolean).join(', ')); li.append(a); list.append(li); b.el = a; }
     const under = b => { if (!b) return; const row = P.rows.find(r => r.books.includes(b)); Object.assign(cap.style, { left: P.side + 'px', right: P.side + 'px', top: row.y + P.board + 14 + 'px' }); cap.classList.toggle('long', cap.offsetHeight > P.under - 26 && row !== P.rows.at(-1)); };
     const say = b => { cap.textContent = ''; if (!b) return; const t = document.createElement('b'); t.textContent = b.title; cap.append(t, [b.author, b.note].filter(Boolean).join('. ')); under(b); };
     const pick = b => { if (open === b) return; if (open) open.out = false; open = b; if (b) b.out = true; say(b); shelf?.draw(); if (!shelf) for (const o of books) o.el.classList.toggle('out', o === b); };

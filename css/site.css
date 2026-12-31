@@ -70,7 +70,7 @@ html.kb .solid .slot:focus-visible{outline:2px solid var(--ink);outline-offset:4
 #books{position:relative;transition:opacity .3s;padding-block:clamp(56px,7vw,110px) 90px}.away #books{opacity:0;pointer-events:none}
 #books .wrap{max-width:1672px}
 .stage{position:relative;margin-top:clamp(8px,1vw,16px)}.stage>canvas{position:absolute;left:0;top:0;width:100%;display:block;pointer-events:none;opacity:0;transition:opacity .5s}#books.solid .stage>canvas{opacity:1}
-.stage ol{list-style:none}.book{position:absolute;overflow:hidden;-webkit-tap-highlight-color:transparent}.book canvas{display:block;width:100%;height:100%}.book:focus-visible{outline-offset:2px;border-radius:2px}
+.stage ol{list-style:none}.book{position:absolute;overflow:hidden;-webkit-tap-highlight-color:transparent}.book canvas{display:block;width:100%;height:100%}.now{overflow:visible}.now::before{content:'';position:absolute;bottom:100%;left:26%;width:48%;height:12%;background:#bd2119;clip-path:polygon(0 0,50% 24%,100% 0,100% 100%,0 100%)}.solid .now::before{background:none}.book:focus-visible{outline-offset:2px;border-radius:2px}
 .said{position:absolute;z-index:1;font-size:17px;line-height:1.5;color:var(--mid);max-width:68em;text-wrap:pretty;pointer-events:none}.said b{color:var(--ink);margin-right:8px}.said.long{background:var(--paper);padding-bottom:10px;box-shadow:0 12px 14px -6px var(--paper)}
 
 /* a sleeve facing you, with its disc */

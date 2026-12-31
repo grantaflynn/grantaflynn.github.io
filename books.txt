@@ -2,9 +2,10 @@
 #
 #   Title | Author | anything you want to say about it (you can leave this part out)
 #
+# Write "Currently reading" in that last part and the book gets a bookmark. Take it out when you finish the book.
 # The first line stands furthest left. Lines that start with # are not shown.
 # On GitHub, press the green "Commit changes" button to save. The site shows it about a minute later.
 
 Tuesdays with Morrie | Mitch Albom
 Atomic Habits | James Clear
-The Simple Path to Wealth | JL Collins
+The Simple Path to Wealth | JL Collins | Currently reading
