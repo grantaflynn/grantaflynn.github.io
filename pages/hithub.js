@@ -6,6 +6,7 @@ PAGES.hithub = {
   <section class="sec"><h2>It started with my uncle.</h2><div>
     <p>I love making music with him. But every bit of progress meant saving the file and emailing it, and the old copies stayed behind on each machine. We had as many versions of a song as we’d had exchanges. As we became busy, these inconveniences turned into a roadblock, but I did not want to lose the fun we shared through production.</p>
     <p>Programmers solved this years ago. Musicians mostly haven’t been given the same tools, so I started building them.</p></div></section>
+  <section class="wide"><a class="visit hh" href="https://hithub-one.vercel.app" target="_blank" rel="noopener"><img src="img/hithub-card.jpg" width="1600" height="840" alt="HitHub, now in beta: The missing tool for music producers."><div><img class="logo" src="img/hithub-logo.svg" width="662" height="160" alt="HitHub"><span class="btn">Visit HitHub${ARROW}</span></div></a></section>
   <section class="wide"><div class="panel">
     <h3>One song, five versions.</h3><p class="note">Iterate, revert, experiment.</p>
     <div class="versions"><div class="commits" id="commits"></div><div class="stems player" id="stems"></div></div>
