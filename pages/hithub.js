@@ -2,7 +2,7 @@ PAGES.hithub = {
   lede: 'Version control for music producers. My fellow developers know GitHub and its workflow like the back of their hand, but making music is an equally creative and iterative process, so why shouldn’t a similar tool exist?',
   facts: [['Role', 'Founder and developer'], ['Built with', 'React, FastAPI, PostgreSQL'], ['Status', 'In active development']],
   body: `
-  <section class="wide"><figure><img class="shot" src="img/hithub-project.jpg" width="1600" height="1000" alt="A HitHub project page with two branches and four audio files: strings, chords, bass and drums"><figcaption class="note">HitHub, holding a song. Each part is a file, and the melody is still on its own branch.</figcaption></figure></section>
+  <section class="wide"><figure><img class="shot" src="img/hithub-midnight-drive.webp" width="2200" height="1480" alt="A HitHub project called Midnight Drive, with two branches, main and radio-edit. Its files are sorted into audio, sessions, images and documents, beside a team of three and a summary of the project"><figcaption class="note">HitHub, holding a song. Each part is a file.</figcaption></figure></section>
   <section class="sec"><h2>It started with my uncle.</h2><div>
     <p>I love making music with him. But every bit of progress meant saving the file and emailing it, and the old copies stayed behind on each machine. We had as many versions of a song as we’d had exchanges. As we became busy, these inconveniences turned into a roadblock, but I did not want to lose the fun we shared through production.</p>
     <p>Programmers solved this years ago. Musicians mostly haven’t been given the same tools, so I started building them.</p></div></section>
